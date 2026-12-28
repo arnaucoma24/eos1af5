@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos1af5",
+  "slug": "molgrad-caco2",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "regression",
+  "status": "extracted",
+  "caveat": "Values are -log10(Papp in cm/s): higher means LESS permeable. The shipped weights fit an 80% split (220 rows) of an early 276-row table, not the paper's 239 compounds; 21 molecules appear twice with different values.",
+  "licence_note": "Licence value kept from the October 2026 record. The measurements come from two CC BY 4.0 articles (O'Hagan and Kell, PeerJ 2015, doi 10.7717/peerj.1405; Bittermann and Goss, PLOS ONE 2017, doi 10.1371/journal.pone.0190319). The files were read from the authors' ETH Research Collection deposit, which is marked CC BY-NC-ND 4.0.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "train_split",
+  "n_trained": 220,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "log10_passive_permeability",
+      "status": "extracted",
+      "file": "data/log10_passive_permeability.csv",
+      "n_rows": 220,
+      "label_type": "continuous",
+      "label_rule": "-log10 of Caco-2 apparent permeability, Papp in cm/s",
+      "n_excluded": 0,
+      "n_dropped": 1775,
+      "n_unparseable_smiles": 0,
+      "source": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/aa9b9735-2355-4cb9-9597-4d00c85c2a17/content",
+      "source_key": "data.tar.gz: data/caco2/peerj-03-1405-s001.xls (columns InChI, Caco-2 Papp * 10^6 cm/s), data/caco2/caco2perm_pone.csv (columns name, Papp (Caco-2) [cm/s]), structures of the latter from data/caco2/data_caco2.pt",
+      "dataset_url": "https://doi.org/10.3929/ethz-b-000501185",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.7717/peerj.1405",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "Shipped checkpoint is byte-identical to models/caco2_noHs.pt (11 August 2020) in the authors' models.tar.gz. Cleaning code https://github.com/josejimenezluna/molgrad/blob/25fa3c4/molexplain/clean_data.py gives 276 rows; all 276 labels, in order, match the authors' cross-validation arrays data/caco2/caco2_noHs_y_fold*.npy. The split in https://github.com/josejimenezluna/molgrad/blob/25fa3c4/molexplain/train.py (80%, random_state 1337) is the one the weights fit: RMSE 0.29 on its 220 rows and 0.77 on the other 56.",
+      "note": "The split is train_test_split(test_size=0.2, random_state=1337) over the 276 rows. The other 56 rows are a test set and are not stored; 14 of them are molecules that also appear in training with another value. The split was inferred from how well the shipped weights fit, not read from a saved setting. The table holds 90 compounds from the PLOS ONE article (names turned into InChI with the CACTUS service) followed by 186 from the PeerJ table (mean per InChI); the two were not merged, which is why 21 molecules occur twice in the split. n_dropped counts source rows without a Caco-2 value (1,254), rows averaged into another (516) and 5 names that gave no structure. SMILES were written with RDKit from the InChI; for the PLOS ONE compounds the InChI is the authors' later rewritten one. The authors' final data_caco2.pt and the paper have 239 compounds, after a later fix merged the duplicates."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
